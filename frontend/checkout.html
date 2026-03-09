@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout — ShopX</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page-wrapper">
+        <div class="container" style="max-width:960px">
+
+            <!-- Steps -->
+            <div class="steps">
+                <div class="step done">
+                    <div class="step__circle">✓</div>
+                    <div class="step__label">Cart</div>
+                    <div class="step__line"></div>
+                </div>
+                <div class="step active">
+                    <div class="step__circle">2</div>
+                    <div class="step__label">Shipping</div>
+                    <div class="step__line"></div>
+                </div>
+                <div class="step">
+                    <div class="step__circle">3</div>
+                    <div class="step__label">Confirm</div>
+                </div>
+            </div>
+
+            <!-- Main layout -->
+            <div class="cart-layout">
+
+                <!-- Shipping form -->
+                <div id="checkout-form-section">
+                    <div class="card">
+                        <div class="card-body">
+                            <h2 style="margin-bottom:24px">📦 Shipping Details</h2>
+                            <form id="checkout-form" onsubmit="handleCheckout(event)">
+                                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                                    <div class="form-group">
+                                        <label class="form-label">Full Name *</label>
+                                        <input id="full-name" class="form-control" type="text" placeholder="John Doe"
+                                            required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Phone Number</label>
+                                        <input id="phone" class="form-control" type="tel" placeholder="+1 555 000 0000">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Street Address *</label>
+                                    <input id="shipping-address" class="form-control" type="text"
+                                        placeholder="123 Main Street, Apt 4B" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">City / State / ZIP *</label>
+                                    <input id="city" class="form-control" type="text"
+                                        placeholder="Springfield, IL 62701" required>
+                                </div>
+
+                                <div
+                                    style="padding:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:24px">
+                                    <div
+                                        style="display:flex;align-items:center;gap:10px;font-size:0.9rem;color:var(--text-muted)">
+                                        🔒 <span>Your info is secure. We never store payment details.</span>
+                                    </div>
+                                </div>
+
+                                <button id="place-order-btn" type="submit" class="btn btn-primary btn-full btn-lg">
+                                    🛍 Place Order
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order preview -->
+                <div id="order-preview"></div>
+            </div>
+
+            <!-- Success state (hidden initially) -->
+            <div id="success-section" style="display:none">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="success-state">
+                            <div class="success-state__icon">🎉</div>
+                            <h2>Order Placed Successfully!</h2>
+                            <p>Your order <strong id="success-order-id"></strong> has been confirmed.<br>
+                                Total charged: <strong id="success-total" style="color:var(--primary)"></strong></p>
+                            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+                                <a href="orders.html" class="btn btn-primary btn-lg">View My Orders</a>
+                                <a href="index.html" class="btn btn-secondary btn-lg">Continue Shopping</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/checkout.js"></script>
+    <script>initCheckout();</script>
+</body>
+
+</html>

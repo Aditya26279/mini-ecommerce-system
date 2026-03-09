@@ -1,0 +1,74 @@
+# ===============================
+# Compiled Executables
+# ===============================
+*.exe
+*.out
+*.app
+*.o
+*.obj
+
+# ===============================
+# Build Directories / Files
+# ===============================
+build/
+dist/
+bin/
+*.bat
+
+# ===============================
+# Logs and Test Outputs
+# ===============================
+*.log
+*.txt
+backend/*log*.txt
+backend/*_log*.txt
+
+# ===============================
+# Database Files
+# ===============================
+*.db
+*.sqlite
+*.sqlite3
+
+# ===============================
+# Temporary / Cache Files
+# ===============================
+*.tmp
+*.temp
+*.cache
+*.bak
+*.swp
+
+# ===============================
+# Compressed Files
+# ===============================
+*.zip
+*.tar
+*.gz
+*.rar
+
+# ===============================
+# OS Generated Files
+# ===============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===============================
+# IDE / Editor Files
+# ===============================
+.vscode/
+.idea/
+*.code-workspace
+
+# ===============================
+# Python Cache (for test scripts)
+# ===============================
+__pycache__/
+*.pyc
+*.pyo
+
+# ===============================
+# Ignore Local Data Directory
+# ===============================
+backend/data/

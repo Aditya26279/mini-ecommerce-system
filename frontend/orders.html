@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders — ShopX</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page-wrapper">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">🧾 My Orders</h1>
+                <a href="index.html" class="btn btn-outline btn-sm">← Continue Shopping</a>
+            </div>
+            <div id="orders-content">
+                <div class="loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script>
+        async function initOrders() {
+            buildNavbar('orders');
+            if (!Session.isLoggedIn()) {
+                document.getElementById('orders-content').innerHTML = `
+          <div class="empty-state">
+            <div class="empty-state__icon">🔒</div>
+            <h3>Login Required</h3>
+            <p>Please login to view your orders</p>
+            <a href="auth.html" class="btn btn-primary">Login</a>
+          </div>`;
+                return;
+            }
+            try {
+                const res = await OrdersAPI.list();
+                const orders = res.data || [];
+                if (!orders.length) {
+                    document.getElementById('orders-content').innerHTML = `
+            <div class="empty-state">
+              <div class="empty-state__icon">📭</div>
+              <h3>No orders yet</h3>
+              <p>Start shopping to place your first order!</p>
+              <a href="index.html" class="btn btn-primary">Browse Products</a>
+            </div>`;
+                    return;
+                }
+                document.getElementById('orders-content').innerHTML = orders.map(o => `
+          <div class="card" style="margin-bottom:20px">
+            <div class="card-body">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-bottom:20px">
+                <div>
+                  <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px">
+                    <h3>Order #${o.id}</h3>
+                    <span class="badge badge-${o.status === 1 ? 'success' : o.status === 4 ? 'danger' : 'warning'}">${o.status_label}</span>
+                  </div>
+                  <div style="font-size:0.83rem;color:var(--text-muted)">📅 ${o.created_at}</div>
+                </div>
+                <div style="text-align:right">
+                  <div style="font-size:1.6rem;font-weight:800;color:var(--primary)">${formatPrice(o.total)}</div>
+                  <div style="font-size:0.83rem;color:var(--text-muted)">${o.items?.length || 0} item${(o.items?.length || 0) !== 1 ? 's' : ''}</div>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                ${(o.items || []).map(i => `
+                  <div style="display:flex;justify-content:space-between;padding:10px 14px;background:var(--bg-card);border-radius:var(--radius-sm);font-size:0.9rem">
+                    <span>${getCategoryIcon('')} ${i.product_name} × ${i.quantity}</span>
+                    <span style="color:var(--primary);font-weight:600">${formatPrice(i.subtotal)}</span>
+                  </div>`).join('')}
+              </div>
+              <div style="margin-top:14px;font-size:0.83rem;color:var(--text-muted)">
+                📦 Ships to: ${o.shipping_address}
+              </div>
+            </div>
+          </div>`).join('');
+            } catch (err) {
+                document.getElementById('orders-content').innerHTML = `
+          <div class="empty-state"><div class="empty-state__icon">⚠️</div><h3>${err.message}</h3></div>`;
+            }
+        }
+        initOrders();
+    </script>
+</body>
+
+</html>

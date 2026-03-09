@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login / Register — ShopX</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <div class="auth-wrapper">
+        <!-- Background orbs -->
+        <div class="orb"
+            style="width:350px;height:350px;background:var(--primary-glow);top:-100px;left:-100px;position:fixed;z-index:-1">
+        </div>
+        <div class="orb"
+            style="width:250px;height:250px;background:var(--secondary-glow);bottom:-80px;right:-80px;position:fixed;z-index:-1;animation-delay:-3s">
+        </div>
+
+        <div class="auth-card">
+            <h2>Welcome to <span class="gradient-text">ShopX</span></h2>
+            <p>Your premium shopping destination</p>
+
+            <!-- Tab bar -->
+            <div class="tab-bar">
+                <div class="tab-btn active" id="tab-login" onclick="switchTab('login')">Login</div>
+                <div class="tab-btn" id="tab-register" onclick="switchTab('register')">Register</div>
+            </div>
+
+            <!-- Login form -->
+            <div id="form-login">
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input id="login-username" class="form-control" type="text" placeholder="your_username"
+                            autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input id="login-password" class="form-control" type="password" placeholder="••••••••"
+                            autocomplete="current-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">
+                        Login →
+                    </button>
+                </form>
+                <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--text-muted)">
+                    Don't have an account?
+                    <a href="#" onclick="switchTab('register')" style="color:var(--primary);font-weight:600">Register
+                        here</a>
+                </p>
+            </div>
+
+            <!-- Register form -->
+            <div id="form-register" style="display:none">
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label class="form-label">Username *</label>
+                        <input id="reg-username" class="form-control" type="text" placeholder="cool_shopper"
+                            autocomplete="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input id="reg-email" class="form-control" type="email" placeholder="you@example.com"
+                            autocomplete="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password *</label>
+                        <input id="reg-password" class="form-control" type="password" placeholder="Min. 4 characters"
+                            autocomplete="new-password" required>
+                        <div class="form-hint">First registered user becomes admin 👑</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Address <span
+                                style="color:var(--text-muted)">(optional)</span></label>
+                        <input id="reg-address" class="form-control" type="text" placeholder="123 Main St, City">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top:8px">
+                        Create Account →
+                    </button>
+                </form>
+                <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--text-muted)">
+                    Already have an account?
+                    <a href="#" onclick="switchTab('login')" style="color:var(--primary);font-weight:600">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script>initAuth();</script>
+</body>
+
+</html>

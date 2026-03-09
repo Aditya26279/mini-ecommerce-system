@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart — ShopX</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <nav class="navbar" id="navbar"></nav>
+
+    <main class="page-wrapper">
+        <div class="container">
+            <div class="section-header">
+                <h1 class="section-title">🛒 Shopping Cart</h1>
+                <a href="index.html" class="btn btn-outline btn-sm">← Continue Shopping</a>
+            </div>
+
+            <div class="cart-layout">
+                <div id="cart-content">
+                    <div class="loading">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <div id="cart-sidebar"></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/cart.js"></script>
+    <script>initCart();</script>
+</body>
+
+</html>
