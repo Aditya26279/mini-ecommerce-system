@@ -50,4 +50,3 @@ Mini E-Commerce System/
 To compile the application, deploy it locally, and start interacting with it, please jump straight into the **[User Guide](docs/USER_GUIDE.md)**.
 
 For a comprehensive layout of the CGI HTTP request structure and parameter constraints, check out the **[API Reference](docs/API_REFERENCE.md)**.
-# mini-ecommerce-system
